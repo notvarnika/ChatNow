@@ -1,5 +1,7 @@
+import { generateToken } from "../lib/utils.js";
 import User from "../models/User.js";
 import bycrypt from "bcryptjs"
+
 export const signup = async(req, res)=>{
     const {fullName, email, password} = req.body
     try{
@@ -13,7 +15,7 @@ export const signup = async(req, res)=>{
         if(!emailRegex.test(email)){
          return res.status(400).json({message:"email not valid"})
         }
-        const user = await User.fineOne({email})
+        const user = await User.findOne({email})
         if(user) return res.status(400).json({message:"email alr exists"});
 
         const salt = await bycrypt.genSalt(10)
@@ -27,7 +29,7 @@ export const signup = async(req, res)=>{
             generateToken(newUser._id, res)
             await newUser.save()
             res.status(201).json({
-                _id: newUser_id,
+                _id: newUser._id,
                 fullName:newUser.fullName,
                  email:newUser.email,
                 profilePic:newUser.profilePic,
