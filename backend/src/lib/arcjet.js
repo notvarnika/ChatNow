@@ -6,7 +6,7 @@ const aj = arcjet({
     rules:[
         shield({mode:"LIVE"}),
         detectBot({
-            mode:"LIVE", //DRY_RUN if u wanna see rate limit insrwad of bot access
+            mode:"DRY_RUN", //DRY_RUN if u wanna see rate limit insrwad of bot access
             allow:[
                 "CATEGORY:SEARCH_ENGINE",
             ],
