@@ -6,7 +6,7 @@ import messageRoutes from "./routes/message.route.js";
 import { connectDB } from "./lib/db.js";
 import { ENV } from "./lib/env.js";
 import cookieParser from "cookie-parser";
-
+import cors from "cors";
 
 dotenv.config();
 const app = express();
@@ -14,7 +14,12 @@ const __dirname= path.resolve();
 const PORT=ENV.PORT;
 app.use(express.json());
 app.use(cookieParser());
-app.use(express.json());//req.body
+app.use(
+    cors({
+origin:ENV.CLIENT_URL,
+credentials:true,
+    })
+);
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
 
