@@ -77,7 +77,7 @@ export const getChatPartners = async (req,res)=>{
             )),
         ];
         const chatPartners = await User.find({_id:{$in:chatPartnersId}}).select("-password");
-        res.status(200).json({chatPartners})
+        res.status(200).json(chatPartners)
     }catch(error){
         console.error("Error in getchatPartners", error);
         res.status(500).json({message:"Internal server error"});
