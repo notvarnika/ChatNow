@@ -1,6 +1,7 @@
 import cloudinary from "../lib/cloudinary.js";
 import Message from "../models/Message.js";
 import User from "../models/User.js";
+import { getReceiverSocketId, io } from "../lib/socket.js";
 
 export const getAllContacts=async(req, res)=>{
     try{
@@ -57,7 +58,14 @@ export const sendMessages = async (req, res)=>{
             image: imageUrl,
         });
         await newMessage.save();
-        res.status(201).json(newMessage);
+
+const receiverSocketId = getReceiverSocketId(receiverId);
+if (receiverSocketId) {
+  io.to(receiverSocketId).emit("newMessage", newMessage);
+}
+
+res.status(201).json(newMessage);
+       
     } catch(error){
         console.log("error in sendmessages", error.message);
         res.status(500).json({message:"Internal server error"})
